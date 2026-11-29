@@ -1,0 +1,545 @@
+const IMG_BASE =
+  "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
+
+const warmupRoutine = {
+  id: "warmup",
+  day: "EVERY SESSION",
+  name: "5–10 Min Pre-Workout Warm-Up",
+  category: "Warmup",
+  priority: "Mobility & joint prep",
+  muscles: "Neck · Shoulders · Spine · Hips · Legs",
+  exercises: [
+    [
+      "Neck Rotation",
+      "30 sec",
+      "Cervical spine / neck",
+      `${IMG_BASE}Isometric_Neck_Exercise_-_Sides/0.jpg`,
+    ],
+    [
+      "Arm Circles",
+      "30 sec",
+      "Shoulder joints / delts",
+      `${IMG_BASE}Arm_Circles/0.jpg`,
+    ],
+    [
+      "High Knees",
+      "45 sec",
+      "Heart rate / hip flexors",
+      `${IMG_BASE}Mountain_Climbers/0.jpg`,
+    ],
+    [
+      "Jumping Jacks",
+      "45 sec",
+      "Full-body blood flow",
+      `${IMG_BASE}Star_Jump/0.jpg`,
+    ],
+    [
+      "Arm Swings",
+      "30 sec",
+      "Chest / front & rear delts",
+      `${IMG_BASE}Dynamic_Chest_Stretch/0.jpg`,
+    ],
+    [
+      "Shoulder Stretch",
+      "30 sec each",
+      "Deltoids / rotator cuff",
+      `${IMG_BASE}Shoulder_Stretch/0.jpg`,
+    ],
+    [
+      "Neck Stretch",
+      "20 sec each",
+      "Upper traps / neck",
+      `${IMG_BASE}Side_Neck_Stretch/0.jpg`,
+    ],
+    [
+      "Windmill",
+      "10 reps",
+      "Thoracic spine / hamstrings",
+      `${IMG_BASE}Windmills/0.jpg`,
+    ],
+    [
+      "Leg Swings",
+      "12 each leg",
+      "Hip flexors / hamstrings",
+      `${IMG_BASE}Front_Leg_Raises/0.jpg`,
+    ],
+    [
+      "Overhead Stretch",
+      "30 sec",
+      "Lats / thoracic extension",
+      `${IMG_BASE}Overhead_Stretch/0.jpg`,
+    ],
+    [
+      "Chest Expansion",
+      "30 sec",
+      "Pecs / anterior shoulders",
+      `${IMG_BASE}Chest_And_Front_Of_Shoulder_Stretch/0.jpg`,
+    ],
+    [
+      "Toe Touches",
+      "12 reps",
+      "Hamstrings / lower back",
+      `${IMG_BASE}Standing_Toe_Touches/0.jpg`,
+    ],
+    [
+      "Cat & Cow Stretch",
+      "10 reps",
+      "Spinal mobility",
+      `${IMG_BASE}Cat_Stretch/0.jpg`,
+    ],
+    [
+      "Cobra Stretch",
+      "30 sec",
+      "Abs / lumbar extension",
+      `${IMG_BASE}Upward_Stretch/0.jpg`,
+    ],
+  ],
+};
+
+const workouts = [
+  {
+    id: "pushA",
+    day: "MONDAY",
+    name: "Push A",
+    category: "Push",
+    priority: "Upper chest priority",
+    muscles: "Chest · Front/side delts · Triceps",
+    exercises: [
+      [
+        "Incline Dumbbell Press",
+        "3 × 8–12",
+        "Upper chest",
+        `${IMG_BASE}Incline_Dumbbell_Press/0.jpg`,
+      ],
+      [
+        "Flat Barbell Bench Press",
+        "3 × 6–10",
+        "Mid chest",
+        `${IMG_BASE}Barbell_Bench_Press_-_Medium_Grip/0.jpg`,
+      ],
+      [
+        "Seated Dumbbell Shoulder Press",
+        "3 × 8–12",
+        "Front delts",
+        `${IMG_BASE}Dumbbell_Shoulder_Press/0.jpg`,
+      ],
+      [
+        "Dumbbell Lateral Raise",
+        "3 × 12–20",
+        "Side delts",
+        `${IMG_BASE}Side_Lateral_Raise/0.jpg`,
+      ],
+      [
+        "Rope Triceps Pushdown",
+        "3 × 10–15",
+        "Lateral / medial triceps",
+        `${IMG_BASE}Triceps_Pushdown_-_Rope_Attachment/0.jpg`,
+      ],
+      [
+        "Overhead Cable Extension",
+        "2 × 10–15",
+        "Long-head triceps",
+        `${IMG_BASE}Cable_Rope_Overhead_Triceps_Extension/0.jpg`,
+      ],
+    ],
+  },
+  {
+    id: "pullA",
+    day: "TUESDAY",
+    name: "Pull A",
+    category: "Pull",
+    priority: "Back width priority",
+    muscles: "Lats · Mid-back · Rear delts · Biceps · Rotator cuff",
+    exercises: [
+      [
+        "Wide-Grip Lat Pulldown",
+        "3 × 8–12",
+        "Lats / back width",
+        `${IMG_BASE}Wide-Grip_Lat_Pulldown/0.jpg`,
+      ],
+      [
+        "Single-Arm Cable Lat Pulldown",
+        "2 × 10–12",
+        "Lats",
+        `${IMG_BASE}One_Arm_Lat_Pulldown/0.jpg`,
+      ],
+      [
+        "Seated Cable Row",
+        "3 × 8–12",
+        "Mid-back",
+        `${IMG_BASE}Seated_Cable_Rows/0.jpg`,
+      ],
+      [
+        "Face Pull",
+        "2 × 12–20",
+        "Rear delts / external rotators",
+        `${IMG_BASE}Face_Pull/0.jpg`,
+      ],
+      [
+        "Reverse Cable Fly",
+        "2 × 12–20",
+        "Rear delts",
+        `${IMG_BASE}Cable_Rear_Delt_Fly/0.jpg`,
+      ],
+      [
+        "Incline Dumbbell Curl",
+        "3 × 8–12",
+        "Biceps long-head emphasis",
+        `${IMG_BASE}Incline_Dumbbell_Curl/0.jpg`,
+      ],
+      [
+        "Preacher Curl",
+        "2 × 10–15",
+        "Biceps short-head emphasis",
+        `${IMG_BASE}Preacher_Curl/0.jpg`,
+      ],
+      [
+        "Cable External Rotation",
+        "2 × 12–15",
+        "Rotator cuff",
+        `${IMG_BASE}Cable_Internal_Rotation/0.jpg`,
+      ],
+    ],
+  },
+  {
+    id: "legsA",
+    day: "WEDNESDAY",
+    name: "Legs A",
+    category: "Legs",
+    priority: "Quad & core priority",
+    muscles: "Quads · Adductors · Calves · Tibialis · Abs",
+    exercises: [
+      [
+        "Barbell Squat",
+        "3 × 6–10",
+        "Quads / glutes",
+        `${IMG_BASE}Barbell_Full_Squat/0.jpg`,
+      ],
+      ["Leg Press", "3 × 10–12", "Quads", `${IMG_BASE}Leg_Press/0.jpg`],
+      [
+        "Leg Extension",
+        "2 × 12–15",
+        "Quads",
+        `${IMG_BASE}Leg_Extensions/0.jpg`,
+      ],
+      [
+        "Hip Adduction Machine",
+        "2 × 12–15",
+        "Inner thighs / adductors",
+        `${IMG_BASE}Thigh_Adductor/0.jpg`,
+      ],
+      [
+        "Standing Calf Raise",
+        "3 × 10–15",
+        "Gastrocnemius",
+        `${IMG_BASE}Standing_Calf_Raises/0.jpg`,
+      ],
+      [
+        "Tibialis Raise",
+        "2 × 15–20",
+        "Tibialis anterior",
+        `${IMG_BASE}Toe_Raise/0.jpg`,
+      ],
+      [
+        "Cable Crunch",
+        "3 × 12–15",
+        "Rectus abdominis",
+        `${IMG_BASE}Cable_Crunch/0.jpg`,
+      ],
+    ],
+  },
+  {
+    id: "pushB",
+    day: "THURSDAY",
+    name: "Push B",
+    category: "Push",
+    priority: "Full chest & side delt priority",
+    muscles: "Upper/Mid/Lower Chest · Side delts · Triceps",
+    exercises: [
+      [
+        "Incline Chest Press Machine",
+        "3 × 8–12",
+        "Upper chest",
+        `${IMG_BASE}Leverage_Incline_Chest_Press/0.jpg`,
+      ],
+      [
+        "Chest Dips (Forward Lean)",
+        "3 × 8–12",
+        "Lower chest emphasis",
+        `${IMG_BASE}Dips_-_Chest_Version/0.jpg`,
+      ],
+      [
+        "Pec Deck Fly",
+        "3 × 12–15",
+        "Mid / inner chest",
+        `${IMG_BASE}Butterfly/0.jpg`,
+      ],
+      [
+        "Cable Lateral Raise",
+        "3 × 12–20",
+        "Side delts",
+        `${IMG_BASE}Cable_Seated_Lateral_Raise/0.jpg`,
+      ],
+      [
+        "Overhead Cable Triceps Extension",
+        "3 × 10–15",
+        "Long-head triceps",
+        `${IMG_BASE}Cable_Rope_Overhead_Triceps_Extension/0.jpg`,
+      ],
+      [
+        "EZ-Bar Skull Crusher",
+        "2 × 10–12",
+        "Triceps",
+        `${IMG_BASE}EZ-Bar_Skullcrusher/0.jpg`,
+      ],
+    ],
+  },
+  {
+    id: "pullB",
+    day: "FRIDAY",
+    name: "Pull B",
+    category: "Pull",
+    priority: "Back thickness priority",
+    muscles: "Mid-back · Traps · Rear delts · Forearms · Erectors",
+    exercises: [
+      [
+        "Chest-Supported T-Bar Row",
+        "3 × 6–10",
+        "Mid-back thickness",
+        `${IMG_BASE}Lying_T-Bar_Row/0.jpg`,
+      ],
+      [
+        "Neutral-Grip Lat Pulldown",
+        "2 × 8–12",
+        "Lats",
+        `${IMG_BASE}V-Bar_Pulldown/0.jpg`,
+      ],
+      [
+        "Dumbbell Shrugs",
+        "2 × 10–15",
+        "Upper traps",
+        `${IMG_BASE}Dumbbell_Shrug/0.jpg`,
+      ],
+      [
+        "Reverse Pec Deck",
+        "3 × 12–20",
+        "Rear delts",
+        `${IMG_BASE}Reverse_Machine_Flyes/0.jpg`,
+      ],
+      [
+        "Incline Bench Y-Raise",
+        "2 × 12–15",
+        "Lower traps",
+        `${IMG_BASE}Front_Incline_Dumbbell_Raise/0.jpg`,
+      ],
+      [
+        "Dumbbell Hammer Curl",
+        "3 × 10–12",
+        "Brachialis / brachioradialis",
+        `${IMG_BASE}Hammer_Curls/0.jpg`,
+      ],
+      [
+        "Reverse EZ-Bar Curl",
+        "2 × 10–15",
+        "Forearm extensors",
+        `${IMG_BASE}Reverse_Barbell_Curl/0.jpg`,
+      ],
+      [
+        "Seated Barbell Wrist Curl",
+        "2 × 15–20",
+        "Forearm flexors",
+        `${IMG_BASE}Palms-Up_Barbell_Wrist_Curl_Over_A_Bench/0.jpg`,
+      ],
+      [
+        "Back Extension",
+        "2 × 10–15",
+        "Spinal erectors",
+        `${IMG_BASE}Hyperextensions_Back_Extensions/0.jpg`,
+      ],
+    ],
+  },
+  {
+    id: "legsB",
+    day: "SATURDAY",
+    name: "Legs B",
+    category: "Legs",
+    priority: "Posterior-chain & core priority",
+    muscles: "Hamstrings · Glutes · Soleus · Tibialis · Abs & Obliques",
+    exercises: [
+      [
+        "Romanian Deadlift",
+        "3 × 8–12",
+        "Hamstrings / glutes",
+        `${IMG_BASE}Romanian_Deadlift/0.jpg`,
+      ],
+      [
+        "Barbell Hip Thrust",
+        "3 × 8–12",
+        "Gluteus maximus",
+        `${IMG_BASE}Barbell_Hip_Thrust/0.jpg`,
+      ],
+      [
+        "Lying Leg Curl",
+        "3 × 10–15",
+        "Hamstrings",
+        `${IMG_BASE}Lying_Leg_Curls/0.jpg`,
+      ],
+      [
+        "Bulgarian Split Squat",
+        "2 × 8–12 each leg",
+        "Quads / glutes",
+        `${IMG_BASE}Split_Squat_with_Dumbbells/0.jpg`,
+      ],
+      [
+        "Hip Abduction Machine",
+        "2 × 12–20",
+        "Glute medius / minimus",
+        `${IMG_BASE}Thigh_Abductor/0.jpg`,
+      ],
+      [
+        "Seated Calf Raise",
+        "3 × 12–20",
+        "Soleus",
+        `${IMG_BASE}Seated_Calf_Raise/0.jpg`,
+      ],
+      [
+        "Tibialis Raise",
+        "2 × 15–20",
+        "Tibialis anterior",
+        `${IMG_BASE}Toe_Raise/0.jpg`,
+      ],
+      [
+        "Hanging Leg Raise",
+        "3 × 10–15",
+        "Lower abs",
+        `${IMG_BASE}Hanging_Leg_Raise/0.jpg`,
+      ],
+      [
+        "Cable Woodchopper",
+        "2 × 12–15 each side",
+        "Obliques / rotational core",
+        `${IMG_BASE}Standing_Cable_Wood_Chop/0.jpg`,
+      ],
+    ],
+  },
+];
+
+const coverage = [
+  [
+    "Chest",
+    "Upper chest · Mid chest · Lower chest",
+    "Incline presses, flat press, dips and pec deck fly.",
+  ],
+  [
+    "Shoulders",
+    "Front delts · Side delts · Rear delts",
+    "Shoulder press, lateral raises, face pulls, reverse pec deck and reverse fly.",
+  ],
+  [
+    "Triceps",
+    "Long head · Lateral head · Medial head",
+    "Overhead extensions, pushdowns and skull crushers.",
+  ],
+  [
+    "Back",
+    "Lats · Rhomboids · Traps · Spinal erectors",
+    "Pulldowns, rows, Y-raises, shrugs and back extensions.",
+  ],
+  [
+    "Arms & Forearms",
+    "Biceps · Brachialis · Flexors · Extensors",
+    "Incline curls, preacher curls, hammer curls, reverse curls and wrist curls.",
+  ],
+  [
+    "Legs",
+    "Quads · Hamstrings · Glutes · Calves · Tibialis",
+    "Squats, leg curls, RDLs, hip thrusts, split squats and calf raises.",
+  ],
+  [
+    "Core & Stabilizers",
+    "Abs · Obliques · Adductors · Abductors · Rotator cuff",
+    "Cable crunches, hanging leg raises, woodchoppers, adduction, abduction and external rotation.",
+  ],
+];
+const postWorkoutStretches = {
+  Push: [
+    [
+      "Chest & Front Delt Stretch",
+      "30 sec each",
+      "Pecs / anterior delts",
+      `${IMG_BASE}Chest_And_Front_Of_Shoulder_Stretch/0.jpg`,
+    ],
+    [
+      "Overhead Triceps Stretch",
+      "30 sec each",
+      "Long-head triceps",
+      `${IMG_BASE}Triceps_Stretch/0.jpg`,
+    ],
+    [
+      "Cross-Body Shoulder Stretch",
+      "30 sec each",
+      "Side / rear delts",
+      `${IMG_BASE}Shoulder_Stretch/0.jpg`,
+    ],
+    [
+      "Behind-Back Chest Expansion",
+      "30 sec",
+      "Upper chest / shoulders",
+      `${IMG_BASE}Behind_Head_Chest_Stretch/0.jpg`,
+    ],
+  ],
+  Pull: [
+    [
+      "Child's Pose Lat Stretch",
+      "30 sec each",
+      "Lats / teres major",
+      `${IMG_BASE}Childs_Pose/0.jpg`,
+    ],
+    [
+      "Upper Back & Rhomboid Stretch",
+      "30 sec",
+      "Rhomboids / mid-traps",
+      `${IMG_BASE}Upper_Back_Stretch/0.jpg`,
+    ],
+    [
+      "Biceps & Forearm Wall Stretch",
+      "30 sec each",
+      "Biceps / wrist flexors",
+      `${IMG_BASE}Standing_Biceps_Stretch/0.jpg`,
+    ],
+
+    [
+      "Side Neck & Trap Stretch",
+      "20 sec each",
+      "Upper traps",
+      `${IMG_BASE}Side_Neck_Stretch/0.jpg`,
+    ],
+  ],
+  Legs: [
+    [
+      "Kneeling Quad & Hip Flexor Stretch",
+      "30 sec each",
+      "Quads / hip flexors",
+      `${IMG_BASE}Kneeling_Hip_Flexor/0.jpg`,
+    ],
+    [
+      "Seated Hamstring Stretch",
+      "30 sec each",
+      "Hamstrings",
+      `${IMG_BASE}Seated_Hamstring/0.jpg`,
+    ],
+    [
+      "Figure-4 Glute Stretch",
+      "30 sec each",
+      "Glutes / piriformis",
+      `${IMG_BASE}Piriformis-SMR/0.jpg`,
+    ],
+    [
+      "Butterfly & Calf Stretch",
+      "30 sec each",
+      "Adductors / calves",
+      `${IMG_BASE}Groin_and_Back_Stretch/0.jpg`,
+    ],
+  ],
+};
+export { warmupRoutine, workouts, coverage, IMG_BASE, postWorkoutStretches };
