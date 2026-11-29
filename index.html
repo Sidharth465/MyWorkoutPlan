@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,9 +8,12 @@
   <title>SID FITNESS — Train Smart. Lift Strong.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
+
 <body>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
@@ -24,10 +28,30 @@
         <a class="nav-link" href="#progress" data-section="progress"><span>▥</span> Progress</a>
         <a class="nav-link" href="#coverage" data-section="coverage"><span>◉</span> Muscle Coverage</a>
       </nav>
-      <div class="sidebar-progress" id="progress">
+      <!-- <div class="sidebar-progress" id="progress">
+
         <p class="eyebrow">YOUR PROGRESS</p>
-        <div class="progress-ring" id="progressRing"><div><strong id="progressPercent">0%</strong><small>THIS WEEK</small></div></div>
+        <div class="progress-ring" id="progressRing">
+          <div><strong id="progressPercent">0%</strong><small>THIS WEEK</small></div>
+        </div>
         <p class="progress-count"><span class="green-dot"></span><span id="progressCount">0 / 6 workouts</span></p>
+      </div> -->
+      <div class="sidebar-progress" id="progress">
+        <p class="eyebrow">DAILY PROGRESS</p>
+        <div class="progress-ring" id="progressRing">
+          <div>
+            <strong id="progressPercent">0%</strong>
+            <small id="progressDayLabel">TODAY</small>
+          </div>
+        </div>
+        <p class="progress-count">
+          <span class="green-dot"></span>
+          <span id="progressCount">0 / 6 exercises</span>
+        </p>
+        <button type="button" onclick="resetDayProgress()"
+          style="margin-top: 0.6rem; background: transparent; border: 1px solid rgba(255,255,255,0.14); color: inherit; font-size: 0.72rem; padding: 0.3rem 0.65rem; border-radius: 6px; cursor: pointer; opacity: 0.75;">
+          Reset Today
+        </button>
       </div>
       <div class="sidebar-quote">
         <div class="quote-icon">✦</div>
@@ -40,41 +64,77 @@
     <main class="main-content" id="home">
       <header class="topbar">
         <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
-        <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Search exercises..." autocomplete="off"></label>
-        <div class="topbar-right"><span class="streak">✦ <b id="completedExerciseCount">0</b> exercises done</span><div class="avatar">S</div><span class="profile-name">Sid</span></div>
+        <label class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Search exercises..."
+            autocomplete="off"></label>
+        <div class="topbar-right"><span class="streak">✦ <b id="completedExerciseCount">0</b> exercises done</span>
+          <div class="avatar">S</div><span class="profile-name">Sid</span>
+        </div>
       </header>
 
       <section class="hero-banner">
-        <div class="hero-art"><div class="hero-dumbbell">●━━━━━━●</div><span>TRAIN</span></div>
-        <div class="hero-copy"><p class="eyebrow">YOUR PERSONAL TRAINING SYSTEM</p><h1>WORKOUT <em>PLAN</em></h1><h2>6-DAY PUSH / PULL / LEGS A/B SPLIT</h2><p>Build muscle. Get stronger. Be your best.</p></div>
-        <div class="hero-focus"><span>WEEKLY SCHEDULE</span><strong>6 <small>DAYS</small></strong><b>1 REST DAY</b></div>
+        <div class="hero-art">
+          <div class="hero-dumbbell">●━━━━━━●</div><span>TRAIN</span>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR PERSONAL TRAINING SYSTEM</p>
+          <h1>WORKOUT <em>PLAN</em></h1>
+          <h2>6-DAY PUSH / PULL / LEGS A/B SPLIT</h2>
+          <p>Build muscle. Get stronger. Be your best.</p>
+        </div>
+        <div class="hero-focus"><span>WEEKLY SCHEDULE</span><strong>6 <small>DAYS</small></strong><b>1 REST DAY</b>
+        </div>
       </section>
 
       <section class="schedule-strip" id="scheduleGrid" aria-label="Weekly workout schedule"></section>
 
       <section class="section-heading" id="workouts">
-        <div><p class="eyebrow">YOUR TRAINING WEEK</p><h2>THE WORKOUT <em>LIBRARY</em></h2><p class="section-subtitle">Choose a day, follow the movement cues, and track every set.</p></div>
+        <div>
+          <p class="eyebrow">YOUR TRAINING WEEK</p>
+          <h2>THE WORKOUT <em>LIBRARY</em></h2>
+          <p class="section-subtitle">Choose a day, follow the movement cues, and track every set.</p>
+        </div>
         <div class="week-badge"><span class="live-dot"></span> 6 TRAINING DAYS</div>
       </section>
 
       <div class="toolbar">
         <div class="filters" id="filters">
           <button class="filter active" data-filter="All">All days</button>
+          <button class="filter" data-filter="Warmup">Warm-Up (14)</button>
           <button class="filter" data-filter="Push">Push</button>
           <button class="filter" data-filter="Pull">Pull</button>
           <button class="filter" data-filter="Legs">Legs</button>
         </div>
-        <span class="results-count" id="resultsCount">41 EXERCISES</span>
+        <span class="results-count" id="resultsCount">45 EXERCISES</span>
       </div>
+      <div id="warmupContainer" class="workout-container"></div>
       <div id="workoutContainer" class="workout-container"></div>
+      <div class="image-modal" id="imageModal" aria-hidden="true">
+        <div class="image-modal-card" role="dialog" aria-modal="true" aria-labelledby="imageModalTitle">
+          <button type="button" class="image-modal-close" id="imageModalClose" aria-label="Close preview">✕</button>
+          <div class="image-modal-media">
+            <img id="imageModalImg" src="" alt="" />
+          </div>
+          <div class="image-modal-info">
+            <h3 id="imageModalTitle"></h3>
+            <p id="imageModalMeta"></p>
+          </div>
+        </div>
+      </div>
 
       <section class="coverage-section" id="coverage">
-        <div class="section-heading compact"><div><p class="eyebrow">BALANCED DEVELOPMENT</p><h2>MUSCLE <em>COVERAGE</em></h2></div></div>
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">BALANCED DEVELOPMENT</p>
+            <h2>MUSCLE <em>COVERAGE</em></h2>
+          </div>
+        </div>
         <div class="coverage-grid" id="coverageGrid"></div>
       </section>
-      <footer class="footer"><span>SID FITNESS</span><span>TRAIN SMART. LIFT STRONG.</span><a href="#home">BACK TO TOP ↑</a></footer>
+      <footer class="footer"><span>SID FITNESS</span><span>TRAIN SMART. LIFT STRONG.</span><a href="#home">BACK TO TOP
+          ↑</a></footer>
     </main>
   </div>
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
+
 </html>

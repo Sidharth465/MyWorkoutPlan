@@ -1,361 +1,104 @@
-const IMG_BASE =
-  "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
+import {
+  workouts,
+  warmupRoutine,
+  postWorkoutStretches,
+  coverage,
+} from "./data.js";
 
-const workouts = [
-  {
-    id: "pushA",
-    day: "MONDAY",
-    name: "Push A",
-    category: "Push",
-    priority: "Upper chest priority",
-    muscles: "Chest · Front/side delts · Triceps",
-    exercises: [
-      [
-        "Incline Dumbbell Press",
-        "3 × 8–12",
-        "Upper chest",
-        `${IMG_BASE}Incline_Dumbbell_Press/0.jpg`,
-      ],
-      [
-        "Flat Barbell Bench Press",
-        "3 × 6–10",
-        "Mid chest",
-        `${IMG_BASE}Barbell_Bench_Press_-_Medium_Grip/0.jpg`,
-      ],
-      [
-        "Seated Cable Row",
-        "2 × 8–12",
-        "Mid-back",
-        `${IMG_BASE}Seated_Cable_Rows/0.jpg`,
-      ],
-      [
-        "Seated Dumbbell Shoulder Press",
-        "2 × 8–12",
-        "Front delts",
-        `${IMG_BASE}Dumbbell_Shoulder_Press/0.jpg`,
-      ],
-      [
-        "Dumbbell Lateral Raise",
-        "3 × 12–20",
-        "Side delts",
-        `${IMG_BASE}Side_Lateral_Raise/0.jpg`,
-      ],
-      [
-        "Rope Triceps Pushdown",
-        "3 × 10–15",
-        "Lateral / medial triceps",
-        `${IMG_BASE}Triceps_Pushdown_-_Rope_Attachment/0.jpg`,
-      ],
-      [
-        "Overhead Cable Extension",
-        "2 × 10–15",
-        "Long-head triceps",
-        `${IMG_BASE}Cable_Rope_Overhead_Triceps_Extension/0.jpg`,
-      ],
-    ],
-  },
-  {
-    id: "pullA",
-    day: "TUESDAY",
-    name: "Pull A",
-    category: "Pull",
-    priority: "Back width priority",
-    muscles: "Lats · Rear delts · Biceps · Rotator cuff",
-    exercises: [
-      [
-        "Wide-Grip Lat Pulldown",
-        "3 × 8–12",
-        "Lats / back width",
-        `${IMG_BASE}Wide-Grip_Lat_Pulldown/0.jpg`,
-      ],
-      [
-        "Single-Arm Cable Lat Pulldown",
-        "2 × 10–12",
-        "Lats",
-        `${IMG_BASE}One_Arm_Lat_Pulldown/0.jpg`,
-      ],
-      [
-        "Seated Cable Row",
-        "2 × 8–12",
-        "Mid-back",
-        `${IMG_BASE}Seated_Cable_Rows/0.jpg`,
-      ],
-      [
-        "Face Pull",
-        "2 × 12–20",
-        "Rear delts / external rotators",
-        `${IMG_BASE}Face_Pull/0.jpg`,
-      ],
-      [
-        "Incline Dumbbell Curl",
-        "3 × 8–12",
-        "Biceps long-head emphasis",
-        `${IMG_BASE}Incline_Dumbbell_Curl/0.jpg`,
-      ],
-      [
-        "Preacher Curl",
-        "2 × 10–15",
-        "Biceps short-head emphasis",
-        `${IMG_BASE}Preacher_Curl/0.jpg`,
-      ],
-      [
-        "Cable External Rotation",
-        "2 × 12–15",
-        "Rotator cuff",
-        `${IMG_BASE}Cable_Internal_Rotation/0.jpg`,
-      ],
-    ],
-  },
-  {
-    id: "legsA",
-    day: "WEDNESDAY",
-    name: "Legs A",
-    category: "Legs",
-    priority: "Quad priority",
-    muscles: "Quads · Adductors · Calves · Tibialis",
-    exercises: [
-      [
-        "Barbell Squat",
-        "3 × 6–10",
-        "Quads / glutes",
-        `${IMG_BASE}Barbell_Full_Squat/0.jpg`,
-      ],
-      ["Leg Press", "3 × 10–12", "Quads", `${IMG_BASE}Leg_Press/0.jpg`],
-      [
-        "Leg Extension",
-        "2 × 12–15",
-        "Quads",
-        `${IMG_BASE}Leg_Extensions/0.jpg`,
-      ],
-      [
-        "Hip Adduction Machine",
-        "2 × 12–15",
-        "Inner thighs / adductors",
-        `${IMG_BASE}Thigh_Adductor/0.jpg`,
-      ],
-      [
-        "Standing Calf Raise",
-        "3 × 10–15",
-        "Gastrocnemius",
-        `${IMG_BASE}Standing_Calf_Raises/0.jpg`,
-      ],
-      [
-        "Tibialis Raise",
-        "2 × 15–20",
-        "Tibialis anterior",
-        `${IMG_BASE}Toe_Raise/0.jpg`,
-      ],
-    ],
-  },
-  {
-    id: "pushB",
-    day: "THURSDAY",
-    name: "Push B",
-    category: "Push",
-    priority: "Lower chest priority",
-    muscles: "Chest · Side/rear delts · Triceps",
-    exercises: [
-      [
-        "Chest Dips (Forward Lean)",
-        "3 × 8–12",
-        "Lower chest emphasis",
-        `${IMG_BASE}Dips_-_Chest_Version/0.jpg`,
-      ],
-      [
-        "High-to-Low Cable Fly",
-        "3 × 12–15",
-        "Lower chest emphasis",
-        `${IMG_BASE}Cable_Crossover/0.jpg`,
-      ],
-      [
-        "Cable Lateral Raise",
-        "3 × 12–20",
-        "Side delts",
-        `${IMG_BASE}Cable_Seated_Lateral_Raise/0.jpg`,
-      ],
-      [
-        "Reverse Cable Fly",
-        "2 × 12–20",
-        "Rear delts",
-        `${IMG_BASE}Cable_Rear_Delt_Fly/0.jpg`,
-      ],
-      [
-        "Overhead Cable Triceps Extension",
-        "3 × 10–15",
-        "Long-head triceps",
-        `${IMG_BASE}Cable_Rope_Overhead_Triceps_Extension/0.jpg`,
-      ],
-      [
-        "EZ-Bar Skull Crusher",
-        "2 × 10–12",
-        "Triceps",
-        `${IMG_BASE}EZ-Bar_Skullcrusher/0.jpg`,
-      ],
-    ],
-  },
-  {
-    id: "pullB",
-    day: "FRIDAY",
-    name: "Pull B",
-    category: "Pull",
-    priority: "Back thickness priority",
-    muscles: "Mid-back · Traps · Rear delts · Forearms",
-    exercises: [
-      [
-        "Chest-Supported T-Bar Row",
-        "3 × 6–10",
-        "Mid-back thickness",
-        `${IMG_BASE}Lying_T-Bar_Row/0.jpg`,
-      ],
-      [
-        "Neutral-Grip Lat Pulldown",
-        "2 × 8–12",
-        "Lats",
-        `${IMG_BASE}V-Bar_Pulldown/0.jpg`,
-      ],
-      [
-        "Dumbbell Shrugs",
-        "2 × 10–15",
-        "Upper traps",
-        `${IMG_BASE}Dumbbell_Shrug/0.jpg`,
-      ],
-      [
-        "Reverse Pec Deck",
-        "3 × 12–20",
-        "Rear delts",
-        `${IMG_BASE}Reverse_Machine_Flyes/0.jpg`,
-      ],
-      [
-        "Incline Bench Y-Raise",
-        "2 × 12–15",
-        "Lower traps",
-        `${IMG_BASE}Front_Incline_Dumbbell_Raise/0.jpg`,
-      ],
-      [
-        "Dumbbell Hammer Curl",
-        "3 × 10–12",
-        "Brachialis / brachioradialis",
-        `${IMG_BASE}Hammer_Curls/0.jpg`,
-      ],
-      [
-        "Reverse EZ-Bar Curl",
-        "2 × 10–15",
-        "Forearms",
-        `${IMG_BASE}Reverse_Barbell_Curl/0.jpg`,
-      ],
-      [
-        "Back Extension",
-        "2 × 10–15",
-        "Spinal erectors",
-        `${IMG_BASE}Hyperextensions_Back_Extensions/0.jpg`,
-      ],
-    ],
-  },
-  {
-    id: "legsB",
-    day: "SATURDAY",
-    name: "Legs B",
-    category: "Legs",
-    priority: "Posterior-chain priority",
-    muscles: "Hamstrings · Glutes · Soleus · Tibialis",
-    exercises: [
-      [
-        "Romanian Deadlift",
-        "3 × 8–12",
-        "Hamstrings / glutes",
-        `${IMG_BASE}Romanian_Deadlift/0.jpg`,
-      ],
-      [
-        "Barbell Hip Thrust",
-        "3 × 8–12",
-        "Gluteus maximus",
-        `${IMG_BASE}Barbell_Hip_Thrust/0.jpg`,
-      ],
-      [
-        "Lying Leg Curl",
-        "3 × 10–15",
-        "Hamstrings",
-        `${IMG_BASE}Lying_Leg_Curls/0.jpg`,
-      ],
-      [
-        "Bulgarian Split Squat",
-        "2 × 8–12 each leg",
-        "Quads / glutes",
-        `${IMG_BASE}Split_Squat_with_Dumbbells/0.jpg`,
-      ],
-      [
-        "Hip Abduction Machine",
-        "2 × 12–20",
-        "Glute medius / minimus",
-        `${IMG_BASE}Thigh_Abductor/0.jpg`,
-      ],
-      [
-        "Seated Calf Raise",
-        "3 × 12–20",
-        "Soleus",
-        `${IMG_BASE}Seated_Calf_Raise/0.jpg`,
-      ],
-      [
-        "Tibialis Raise",
-        "2 × 15–20",
-        "Tibialis anterior",
-        `${IMG_BASE}Toe_Raise/0.jpg`,
-      ],
-    ],
-  },
-];
-
-const coverage = [
-  [
-    "Chest",
-    "Upper chest · Mid chest · Lower chest",
-    "Incline presses, flat presses, dips and high-to-low fly.",
-  ],
-  [
-    "Shoulders",
-    "Front delts · Side delts · Rear delts",
-    "Shoulder press, lateral raises, face pulls and reverse fly.",
-  ],
-  [
-    "Triceps",
-    "Long head · Lateral head · Medial head",
-    "Overhead extensions, pushdowns and skull crushers.",
-  ],
-  [
-    "Back",
-    "Lats · Rhomboids · Traps · Spinal erectors",
-    "Pulldowns, rows, Y-raises, shrugs and back extensions.",
-  ],
-  [
-    "Arms",
-    "Biceps · Brachialis · Brachioradialis",
-    "Incline curls, preacher curls, hammer curls and reverse curls.",
-  ],
-  [
-    "Legs",
-    "Quads · Hamstrings · Glutes · Calves · Tibialis",
-    "Squats, leg curls, RDLs, hip thrusts and calf raises.",
-  ],
-  [
-    "Additional",
-    "Adductors · Abductors · Rotator cuff",
-    "Adduction, abduction and external rotation exercises.",
-  ],
+const DAY_NAMES = [
+  "SUNDAY",
+  "MONDAY",
+  "TUESDAY",
+  "WEDNESDAY",
+  "THURSDAY",
+  "FRIDAY",
+  "SATURDAY",
 ];
 
 const scheduleGrid = document.getElementById("scheduleGrid");
+const warmupContainer = document.getElementById("warmupContainer");
 const workoutContainer = document.getElementById("workoutContainer");
 const coverageGrid = document.getElementById("coverageGrid");
 const search = document.getElementById("search");
+const sidebar = document.getElementById("sidebar");
+const mobileMenu = document.getElementById("mobileMenu");
+
+const imageModal = document.getElementById("imageModal");
+const imageModalImg = document.getElementById("imageModalImg");
+const imageModalTitle = document.getElementById("imageModalTitle");
+const imageModalMeta = document.getElementById("imageModalMeta");
+const imageModalClose = document.getElementById("imageModalClose");
 
 let activeFilter = "All";
 let searchTerm = "";
+let warmupOpen = false;
+let openCooldowns = {};
+let selectedDayId = null;
+
+function openImageModal(src, title, meta) {
+  if (!imageModal) return;
+  imageModalImg.src = src;
+  imageModalImg.alt = title;
+  imageModalTitle.textContent = title;
+  imageModalMeta.textContent = meta;
+  imageModal.classList.add("open");
+  imageModal.setAttribute("aria-hidden", "false");
+}
+
+function closeImageModal() {
+  if (!imageModal) return;
+  imageModal.classList.remove("open");
+  imageModal.setAttribute("aria-hidden", "true");
+}
 
 function getCompleted() {
   return JSON.parse(localStorage.getItem("sidFitnessCompleted") || "[]");
 }
+
 function saveCompleted(list) {
   localStorage.setItem("sidFitnessCompleted", JSON.stringify(list));
+}
+
+function getActiveWorkout() {
+  if (selectedDayId) {
+    const chosen = workouts.find((w) => w.id === selectedDayId);
+    if (chosen) return chosen;
+  }
+  const todayName = DAY_NAMES[new Date().getDay()];
+  return workouts.find((w) => w.day === todayName) || workouts[0];
+}
+
+function toggleWarmup() {
+  warmupOpen = !warmupOpen;
+  renderWarmup();
+}
+
+function toggleCooldown(dayId) {
+  openCooldowns[dayId] = !openCooldowns[dayId];
+  renderWorkouts();
+}
+
+function toggleExercise(key) {
+  const dayId = key.split("-")[0];
+  selectedDayId = dayId;
+
+  let completed = getCompleted();
+  completed = completed.includes(key)
+    ? completed.filter((x) => x !== key)
+    : [...completed, key];
+  saveCompleted(completed);
+  renderWorkouts();
+  updateProgress();
+}
+
+function resetDayProgress() {
+  const activeWorkout = getActiveWorkout();
+  const completed = getCompleted().filter(
+    (key) => !key.startsWith(`${activeWorkout.id}-`),
+  );
+  saveCompleted(completed);
+  renderWorkouts();
+  updateProgress();
 }
 
 function renderSchedule() {
@@ -383,6 +126,63 @@ function renderSchedule() {
     .join("");
 }
 
+function renderWarmup() {
+  if (!warmupContainer) return;
+
+  const matchingExercises = warmupRoutine.exercises.filter(
+    (e) =>
+      !searchTerm ||
+      warmupRoutine.name.toLowerCase().includes(searchTerm) ||
+      e.join(" ").toLowerCase().includes(searchTerm),
+  );
+
+  const shouldShow =
+    (activeFilter === "All" || activeFilter === "Warmup") &&
+    matchingExercises.length > 0;
+
+  if (!shouldShow) {
+    warmupContainer.innerHTML = "";
+    return;
+  }
+
+  const isExpanded =
+    activeFilter === "Warmup" || Boolean(searchTerm) || warmupOpen;
+
+  warmupContainer.innerHTML = `
+    <section class="day-block" style="margin-bottom: 1.5rem;">
+      <div class="day-header" style="cursor: pointer;" onclick="toggleWarmup()">
+        <div>
+          <h3>${warmupRoutine.day} / <span>${warmupRoutine.name}</span></h3>
+          <p>${warmupRoutine.priority} · ${warmupRoutine.muscles}</p>
+        </div>
+        <span class="day-count">${isExpanded ? "HIDE WARM-UP ▲" : "SHOW 14 MOVES ▼"}</span>
+      </div>
+      ${
+        isExpanded
+          ? `<div class="warmup-grid">
+              ${matchingExercises
+                .map(
+                  (e, i) => `
+                  <article class="warmup-card">
+                    <img src="${e[3]}" alt="${e[0]}" loading="lazy"
+                      onerror="this.onerror=null;this.src='https://placehold.co/120x120/17202b/ed2635?text=${i + 1}'">
+                    <div class="warmup-info">
+                      <div class="warmup-top">
+                        <h4>${i + 1}. ${e[0]}</h4>
+                        <span class="rep-pill">${e[1]}</span>
+                      </div>
+                      <small>${e[2]}</small>
+                    </div>
+                  </article>`,
+                )
+                .join("")}
+            </div>`
+          : ""
+      }
+    </section>
+  `;
+}
+
 function renderWorkouts() {
   const completed = getCompleted();
 
@@ -390,10 +190,31 @@ function renderWorkouts() {
     (w) =>
       (activeFilter === "All" || w.category === activeFilter) &&
       (w.name.toLowerCase().includes(searchTerm) ||
+        w.day.toLowerCase().includes(searchTerm) ||
         w.exercises.some((e) =>
           e.join(" ").toLowerCase().includes(searchTerm),
         )),
   );
+
+  const visibleCount =
+    activeFilter === "Warmup"
+      ? warmupRoutine.exercises.filter(
+          (e) =>
+            !searchTerm ||
+            warmupRoutine.name.toLowerCase().includes(searchTerm) ||
+            e.join(" ").toLowerCase().includes(searchTerm),
+        ).length
+      : filtered.reduce((sum, w) => sum + w.exercises.length, 0);
+
+  const resultsCountEl = document.getElementById("resultsCount");
+  if (resultsCountEl) {
+    resultsCountEl.textContent = `${visibleCount} EXERCISES`;
+  }
+
+  if (activeFilter === "Warmup") {
+    workoutContainer.innerHTML = "";
+    return;
+  }
 
   workoutContainer.innerHTML =
     filtered
@@ -443,33 +264,79 @@ function renderWorkouts() {
           })
           .join("")}
       </div>
+      <div class="cooldown-box">
+        <div
+          class="cooldown-header"
+          style="margin-bottom: ${openCooldowns[w.id] ? "0.85rem" : "0"};"
+          onclick="toggleCooldown('${w.id}')"
+        >
+          <div>
+            <h4>POST-WORKOUT STRETCH / <span>${w.category} Cool-Down (4 Moves)</span></h4>
+            <p>5-minute static recovery stretch for ${w.muscles}</p>
+          </div>
+          <span class="day-count">${openCooldowns[w.id] ? "HIDE ▲" : "SHOW STRETCHES ▼"}</span>
+        </div>
+        ${
+          openCooldowns[w.id]
+            ? `<div class="warmup-grid">
+                ${(postWorkoutStretches[w.category] || [])
+                  .map(
+                    (s, idx) => `
+                    <article class="warmup-card">
+                      <img src="${s[3]}" alt="${s[0]}" loading="lazy"
+                        onerror="this.onerror=null;this.src='https://placehold.co/120x120/17202b/ed2635?text=${idx + 1}'">
+                      <div class="warmup-info">
+                        <div class="warmup-top">
+                          <h4>${idx + 1}. ${s[0]}</h4>
+                          <span class="rep-pill">${s[1]}</span>
+                        </div>
+                        <small>${s[2]}</small>
+                      </div>
+                    </article>`,
+                  )
+                  .join("")}
+              </div>`
+            : ""
+        }
+      </div>
     </section>
   `,
       )
       .join("") || '<p class="empty-state">No matching exercises found.</p>';
 }
 
-function toggleExercise(key) {
-  let completed = getCompleted();
-  completed = completed.includes(key)
-    ? completed.filter((x) => x !== key)
-    : [...completed, key];
-  saveCompleted(completed);
-  renderWorkouts();
-  updateProgress();
-}
-
 function updateProgress() {
   const completed = getCompleted();
-  const total = workouts.length;
-  const count = workouts.filter((w) =>
-    w.exercises.every((e, i) => completed.includes(`${w.id}-${i}`)),
+  const activeWorkout = getActiveWorkout();
+  const totalExercises = activeWorkout.exercises.length;
+  const completedExercises = activeWorkout.exercises.filter((_, i) =>
+    completed.includes(`${activeWorkout.id}-${i}`),
   ).length;
-  const percent = Math.round((count / total) * 100);
-  document.getElementById("progressText").textContent =
-    `${count} / ${total} sessions completed`;
-  document.getElementById("progressPercent").textContent = `${percent}%`;
-  document.getElementById("progressBar").style.width = `${percent}%`;
+  const percent = Math.round((completedExercises / totalExercises) * 100);
+
+  const progressCountEl = document.getElementById("progressCount");
+  const progressPercentEl = document.getElementById("progressPercent");
+  const progressDayLabelEl = document.getElementById("progressDayLabel");
+  const completedExerciseCountEl = document.getElementById(
+    "completedExerciseCount",
+  );
+  const progressRingEl = document.getElementById("progressRing");
+
+  if (progressDayLabelEl) {
+    progressDayLabelEl.textContent = activeWorkout.name.toUpperCase();
+  }
+  if (progressCountEl) {
+    progressCountEl.textContent = `${completedExercises} / ${totalExercises} exercises`;
+  }
+  if (progressPercentEl) {
+    progressPercentEl.textContent = `${percent}%`;
+  }
+  if (completedExerciseCountEl) {
+    completedExerciseCountEl.textContent = completedExercises;
+  }
+  if (progressRingEl) {
+    progressRingEl.style.setProperty("--progress", `${percent}%`);
+  }
 }
 
 function renderCoverage() {
@@ -486,6 +353,52 @@ function renderCoverage() {
     .join("");
 }
 
+document.addEventListener("click", (e) => {
+  const clickedImg = e.target.closest(".exercise-visual img, .warmup-card img");
+  if (!clickedImg) return;
+
+  const exerciseCard = clickedImg.closest(".exercise-card");
+  if (exerciseCard) {
+    const title =
+      exerciseCard.querySelector("h4")?.textContent || clickedImg.alt;
+    const reps = exerciseCard.querySelector(".rep-pill")?.textContent || "";
+    const target =
+      exerciseCard.querySelector(".muscle-target strong")?.textContent || "";
+    openImageModal(
+      clickedImg.src,
+      title,
+      `${reps}${target ? ` · ${target}` : ""}`,
+    );
+    return;
+  }
+
+  const warmupCard = clickedImg.closest(".warmup-card");
+  if (warmupCard) {
+    const title = warmupCard.querySelector("h4")?.textContent || clickedImg.alt;
+    const reps = warmupCard.querySelector(".rep-pill")?.textContent || "";
+    const focus = warmupCard.querySelector("small")?.textContent || "";
+    openImageModal(
+      clickedImg.src,
+      title,
+      `${reps}${focus ? ` · ${focus}` : ""}`,
+    );
+  }
+});
+
+if (imageModalClose) {
+  imageModalClose.addEventListener("click", closeImageModal);
+}
+
+if (imageModal) {
+  imageModal.addEventListener("click", (e) => {
+    if (e.target === imageModal) closeImageModal();
+  });
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeImageModal();
+});
+
 document.getElementById("filters").addEventListener("click", (e) => {
   const button = e.target.closest("button[data-filter]");
   if (!button) return;
@@ -493,15 +406,39 @@ document.getElementById("filters").addEventListener("click", (e) => {
   document
     .querySelectorAll(".filter")
     .forEach((b) => b.classList.toggle("active", b === button));
+  renderWarmup();
   renderWorkouts();
 });
 
 search.addEventListener("input", (e) => {
   searchTerm = e.target.value.toLowerCase().trim();
+  renderWarmup();
   renderWorkouts();
 });
 
+if (mobileMenu && sidebar) {
+  mobileMenu.addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+  });
+}
+
+document.querySelectorAll(".nav-link").forEach((link) => {
+  link.addEventListener("click", () => {
+    document
+      .querySelectorAll(".nav-link")
+      .forEach((l) => l.classList.remove("active"));
+    link.classList.add("active");
+    if (sidebar) sidebar.classList.remove("open");
+  });
+});
+
+window.toggleWarmup = toggleWarmup;
+window.toggleCooldown = toggleCooldown;
+window.toggleExercise = toggleExercise;
+window.resetDayProgress = resetDayProgress;
+
 renderSchedule();
+renderWarmup();
 renderWorkouts();
 renderCoverage();
 updateProgress();
